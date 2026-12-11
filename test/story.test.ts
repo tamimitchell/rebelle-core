@@ -193,6 +193,15 @@ test('a Figure may carry a web address to open when tapped, and a photograph in 
   assert(!StoryComponentSchema.safeParse({ component: 'Photos', content: { ...set, photos: set.photos.map((photo: object) => ({ ...photo, link: 'https://example.com/' })) } }).success, 'a set photograph');
 });
 
+test('a Figure may stand beside the text, left or right, and a photograph in a set may not', () => {
+  const figure = (content: Record<string, unknown>) => StoryComponentSchema.safeParse({ component: 'Figure', content: { image_id: '11111111-1111-4111-8111-111111111111', alt: 'Pants', ...content } }).success;
+  assert(figure({ side: 'left' }));
+  assert(figure({ side: 'right' }));
+  assert(!figure({ side: 'center' }), 'only left or right');
+  const set = story.telling[9].content;
+  assert(!StoryComponentSchema.safeParse({ component: 'Photos', content: { ...set, photos: set.photos.map((photo: object) => ({ ...photo, side: 'left' })) } }).success, 'a set photograph');
+});
+
 test('a quiz names its right answer among two to five choices, and explains it in Prose', () => {
   const quiz = { question: 'Can you go back for CP 4?', choices: ['Yes', 'No', 'Sometimes'], answer: 1, explanation: 'Per **Rule 8.5(e)**, no.' };
   const ok = (content: object) => StoryComponentSchema.safeParse({ component: 'Quiz', content }).success;

@@ -3,7 +3,7 @@
  * Colour is inherited from the host's ground on purpose; only the team
  * numbers and the hairlines take a stance, and both are readable on paper and
  * on navy. */
-.rr-story { max-width: var(--measure-article); font: var(--fw-regular) var(--fs-article)/var(--lh-reading) var(--font-body); color: inherit; }
+.rr-story { display: flow-root; max-width: var(--measure-article); font: var(--fw-regular) var(--fs-article)/var(--lh-reading) var(--font-body); color: inherit; }
 .rr-story__head { display: flex; flex-direction: column; gap: var(--sp-12); margin: 0 0 var(--sp-24); }
 .rr-story__headline { margin: 0; font: var(--fw-semibold) var(--fs-feature)/var(--lh-display) var(--font-display); letter-spacing: var(--ls-display); text-transform: uppercase; text-wrap: balance; }
 .rr-story__standfirst { margin: 0; font-size: var(--fs-article-lead); line-height: var(--lh-body); text-wrap: pretty; }
@@ -27,6 +27,13 @@
 .rr-story__prose a, .rr-story__video a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .rr-story__figure, .rr-story__video, .rr-story__quote { margin: var(--sp-24) 0; }
 .rr-story__figure img { display: block; width: 100%; height: auto; }
+/* A side figure floats beside the text after it; the next part that is not text clears it. */
+@media (min-width: 640px) {
+  .rr-story__figure--left, .rr-story__figure--right { width: min(40%, 320px); margin-block: var(--sp-8) var(--sp-16); }
+  .rr-story__figure--left { float: left; margin-inline: 0 var(--sp-24); }
+  .rr-story__figure--right { float: right; margin-inline: var(--sp-24) 0; }
+  .rr-story__figure, .rr-story__photos, .rr-story__video, .rr-story__quote, .rr-story__quiz, .rr-story__standings, .rr-story__map { clear: both; }
+}
 .rr-story__figure figcaption, .rr-story__video figcaption, .rr-story__quote figcaption { margin-block-start: var(--sp-8); font-size: var(--fs-meta); }
 /* A photo set (#40): the first photograph two cells wide and tall, four beside it, the rest folded out of sight but not out of the markup. */
 .rr-story__photos { margin: var(--sp-24) 0; }

@@ -266,6 +266,13 @@
                           "link": {
                             "type": "string",
                             "maxLength": 2000
+                          },
+                          "side": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "right"
+                            ]
                           }
                         },
                         "required": [

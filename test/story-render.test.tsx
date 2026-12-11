@@ -25,6 +25,12 @@ test('a Figure with a link opens it in a new tab around the photograph, never ar
   assert.match(html, /<a href="https:\/\/www.jiffylube.com\/" target="_blank" rel="noopener noreferrer"><img [^>]*><\/a><figcaption>Track Day<\/figcaption>/);
 });
 
+test('a side Figure names its side in a class, and a plain one does not', () => {
+  const part = (side?: 'left' | 'right') => renderToStaticMarkup(<StoryPart part={{ component: 'Figure', content: { image_id: '11111111-1111-4111-8111-111111111111', alt: 'Pants', ...(side ? { side } : {}) } }} />);
+  assert.match(part('right'), /<figure class="rr-story__figure rr-story__figure--right">/);
+  assert.match(part(), /<figure class="rr-story__figure">/);
+});
+
 test('a YouTube video has a usable link in an MCP host that cannot embed, and a player where one can', () => {
   const part = { component: 'Video' as const, content: { provider: 'youtube' as const, video_id: 'k4FNP7tL1Xg', title: 'The webcast', duration: 81 } };
   const linked = renderToStaticMarkup(<StoryPart part={part} />);
