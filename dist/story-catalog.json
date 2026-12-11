@@ -273,6 +273,10 @@
                               "left",
                               "right"
                             ]
+                          },
+                          "width": {
+                            "type": "string",
+                            "const": "column"
                           }
                         },
                         "required": [
