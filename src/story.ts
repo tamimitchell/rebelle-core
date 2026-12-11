@@ -71,12 +71,14 @@ export const QuoteContentSchema = z.object({
 /**
  * A Figure may open a web page when tapped (`link`); a photograph in a set may not.
  * `side` stands it beside the text that follows, which wraps around it; a narrow screen stacks it.
+ * `width: 'column'` keeps it to the text's width where a host would draw it wider; a side figure has its own.
  */
 export const FigureContentSchema = z.object({
   image_id: z.string().uuid(), alt: text(1000), caption: text(1000).optional(),
   link: z.string().max(2000).refine((href) => /^https?:\/\//i.test(href) && proseLinkAllowed(href), 'an http or https address').optional(),
   side: z.enum(['left', 'right']).optional(),
-}).strict();
+  width: z.literal('column').optional(),
+}).strict().refine((figure) => !(figure.side && figure.width), 'a side figure has its own width');
 export type FigureContent = z.infer<typeof FigureContentSchema>;
 
 /**
@@ -85,7 +87,7 @@ export type FigureContent = z.infer<typeof FigureContentSchema>;
  * a photograph appears in a set once.
  */
 export const PhotosContentSchema = z.object({
-  photos: z.array(FigureContentSchema.omit({ link: true, side: true })).min(2).max(20)
+  photos: z.array(FigureContentSchema.innerType().omit({ link: true, side: true, width: true })).min(2).max(20)
     .refine((photos) => new Set(photos.map((photo) => photo.image_id.toLowerCase())).size === photos.length, 'a photograph appears in a set once'),
   caption: text(1000).optional(),
 }).strict();

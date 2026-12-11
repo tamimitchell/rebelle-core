@@ -202,6 +202,13 @@ test('a Figure may stand beside the text, left or right, and a photograph in a s
   assert(!StoryComponentSchema.safeParse({ component: 'Photos', content: { ...set, photos: set.photos.map((photo: object) => ({ ...photo, side: 'left' })) } }).success, 'a set photograph');
 });
 
+test('a Figure may keep to the text column, but not beside the text as well', () => {
+  const figure = (content: Record<string, unknown>) => StoryComponentSchema.safeParse({ component: 'Figure', content: { image_id: '11111111-1111-4111-8111-111111111111', alt: 'Saw', ...content } }).success;
+  assert(figure({ width: 'column' }));
+  assert(!figure({ width: 'wide' }), 'only column');
+  assert(!figure({ width: 'column', side: 'left' }), 'a side figure has its own width');
+});
+
 test('a quiz names its right answer among two to five choices, and explains it in Prose', () => {
   const quiz = { question: 'Can you go back for CP 4?', choices: ['Yes', 'No', 'Sometimes'], answer: 1, explanation: 'Per **Rule 8.5(e)**, no.' };
   const ok = (content: object) => StoryComponentSchema.safeParse({ component: 'Quiz', content }).success;
